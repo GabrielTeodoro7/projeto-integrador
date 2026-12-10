@@ -1,0 +1,37 @@
+name: LaunchControl CI
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'LaunchControl/backend/**'
+      - '.github/workflows/launchcontrol-ci.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'LaunchControl/backend/**'
+      - '.github/workflows/launchcontrol-ci.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  backend-tests:
+    name: Backend tests (Java 17)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: LaunchControl/backend
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Set up Java 17
+        uses: actions/setup-java@c5195efecf7bdfc987ee8bae7a71cb8b11521c00 # v4.7.1
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Compile and test
+        run: mvn --batch-mode --no-transfer-progress test

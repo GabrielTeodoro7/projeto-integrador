@@ -37,6 +37,9 @@ class RecuperacaoSenhaService {
     // Codifica a nova senha antes de armazená-la no banco.
     private final PasswordEncoder encoder;
 
+    private final RecoveryRequestBudget recoveryBudget =
+        new RecoveryRequestBudget(3, 120, Duration.ofMinutes(15), System::nanoTime);
+
     // Gera valores aleatórios seguros para os tokens.
     private final SecureRandom random = new SecureRandom();
 
@@ -233,6 +236,11 @@ class RecuperacaoSenhaService {
         String emailNormalizado = email
             .trim()
             .toLowerCase(Locale.ROOT);
+
+        // Limita pedidos antes de consultar a conta, sem mudar a resposta pública.
+        if (!recoveryBudget.allow(hash(emailNormalizado))) {
+            return;
+        }
 
         // Procura a conta no banco de dados.
         var usuario = usuarios.findByEmail(emailNormalizado);

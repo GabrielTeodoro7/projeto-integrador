@@ -172,7 +172,7 @@ Antes de iniciar, verifique se estão instalados:
 Abra o terminal e execute:
 
 ```bash
-git clone https://github.com/ZeZoKngg/projeto-integrador.git
+git clone https://github.com/GabrielTeodoro7/projeto-integrador.git
 ```
 
 Entre na pasta do projeto:
@@ -252,6 +252,7 @@ Entre os mecanismos presentes no projeto estão:
 - Configuração de CORS para desenvolvimento local.
 - Recuperação de senha com tokens temporários.
 - Armazenamento do hash dos tokens de recuperação.
+- Limite de recuperação por e-mail normalizado (3) e total por instância (120) a cada janela de 15 minutos. O bloqueio não revela se o e-mail está cadastrado. O contador é em memória, reinicia com a aplicação e não substitui um limite compartilhado em múltiplas instâncias nem protege o login.
 
 As configurações atuais são voltadas ao desenvolvimento e devem ser revisadas antes de uma implantação em produção.
 
@@ -301,9 +302,7 @@ As próximas etapas envolvem a conclusão dos testes, correção de problemas id
 
 ## 🔗 Repositório
 
-O código-fonte está disponível em:
-
-[github.com/ZeZoKngg/projeto-integrador](https://github.com/ZeZoKngg/projeto-integrador)
+Esta cópia do projeto está em [GabrielTeodoro7/projeto-integrador](https://github.com/GabrielTeodoro7/projeto-integrador). O repositório original da equipe permanece em [ZeZoKngg/projeto-integrador](https://github.com/ZeZoKngg/projeto-integrador).
 
 ---
 
